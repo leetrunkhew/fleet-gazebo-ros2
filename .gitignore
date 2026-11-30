@@ -1,0 +1,26 @@
+# ROS 2 colcon build artifacts
+/build/
+/install/
+/log/
+
+# Python caches & packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# LibreOffice / Microsoft Office temporary & lock files
+.~lock.*#
+~$*.docx
+~$*.xlsx
+~$*.pptx
+
+# OS & editor temporary files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~

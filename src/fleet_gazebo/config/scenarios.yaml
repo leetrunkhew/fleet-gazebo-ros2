@@ -1,0 +1,149 @@
+# ==============================================================================
+# BỘ MA TRẬN 12 KỊCH BẢN SỰ CỐ CHUẨN HÓA (12 BENCHMARK FAULT SCENARIOS)
+# Đề tài NCKH: "Xây dựng nền tảng mô phỏng số bầy robot tự hành và bộ kịch bản sự cố
+# phục vụ đánh giá phân phối lại nhiệm vụ trên ROS 2 và Gazebo"
+#
+# Thiết kế ma trận thực nghiệm 3 x 4:
+# - Chiều 1: Mốc thời gian tiêm lỗi (Phase): Early (12s), Mid (28s), Late (50s)
+# - Chiều 2: Dạng sự cố (Fault Type & Severity):
+#   * S1: Single Permanent (1 xe chết máy vĩnh viễn)
+#   * S2: Silent Communication Loss (Mất liên lạc ngầm, kích hoạt Watchdog FDIR)
+#   * S3: Transient Recovery (Sự cố tạm thời 15-20s rồi tự phục hồi tái gia nhập)
+#   * S4: Cascading Multi-Robot (2 xe chết máy liên tiếp, bầy co cụm N=4 -> N=2)
+# ==============================================================================
+
+scenarios:
+  # --- NHÓM 1: GIAI ĐOẠN ĐẦU CA (EARLY PHASE) ---
+  scenario_01:
+    id: "SCEN_01_EARLY_PERMANENT"
+    phase: "early"
+    description: "Sự cố chết máy vĩnh viễn robot2 ở đầu ca (t=12s)"
+    faults:
+      - robot: "robot2"
+        time: 12.0
+        type: "motor_failure"
+        duration: -1.0
+
+  scenario_02:
+    id: "SCEN_02_EARLY_SILENT_COMM"
+    phase: "early"
+    description: "Mất liên lạc ngầm robot3 ở đầu ca (t=12s), kiểm tra Watchdog FDIR"
+    faults:
+      - robot: "robot3"
+        time: 12.0
+        type: "comm_loss"
+        duration: -1.0
+
+  scenario_03:
+    id: "SCEN_03_EARLY_TRANSIENT"
+    phase: "early"
+    description: "Sự cố tạm thời robot1 ở đầu ca (t=12s, phục hồi sau 18s)"
+    faults:
+      - robot: "robot1"
+        time: 12.0
+        type: "battery_brownout"
+        duration: 18.0
+
+  scenario_04:
+    id: "SCEN_04_EARLY_CASCADING"
+    phase: "early"
+    description: "Sự cố liên hoàn 2 xe ở đầu ca (robot2 tại t=10s, robot4 tại t=16s)"
+    faults:
+      - robot: "robot2"
+        time: 10.0
+        type: "motor_failure"
+        duration: -1.0
+      - robot: "robot4"
+        time: 16.0
+        type: "motor_failure"
+        duration: -1.0
+
+  # --- NHÓM 2: GIAI ĐOẠN GIỮA CA (MID PHASE) ---
+  scenario_05:
+    id: "SCEN_05_MID_PERMANENT"
+    phase: "mid"
+    description: "Sự cố chết máy vĩnh viễn robot3 ở giữa ca (t=28s) tại khu vực kho"
+    faults:
+      - robot: "robot3"
+        time: 28.0
+        type: "motor_failure"
+        duration: -1.0
+
+  scenario_06:
+    id: "SCEN_06_MID_SILENT_COMM"
+    phase: "mid"
+    description: "Mất liên lạc ngầm robot2 ở giữa ca (t=28s) khi đang tải hàng"
+    faults:
+      - robot: "robot2"
+        time: 28.0
+        type: "comm_loss"
+        duration: -1.0
+
+  scenario_07:
+    id: "SCEN_07_MID_TRANSIENT"
+    phase: "mid"
+    description: "Sự cố tạm thời robot4 ở giữa ca (t=28s, phục hồi sau 20s)"
+    faults:
+      - robot: "robot4"
+        time: 28.0
+        type: "sensor_blind"
+        duration: 20.0
+
+  scenario_08:
+    id: "SCEN_08_MID_CASCADING"
+    phase: "mid"
+    description: "Sự cố liên hoàn 2 xe ở giữa ca (robot1 tại t=25s, robot3 tại t=32s)"
+    faults:
+      - robot: "robot1"
+        time: 25.0
+        type: "motor_failure"
+        duration: -1.0
+      - robot: "robot3"
+        time: 32.0
+        type: "motor_failure"
+        duration: -1.0
+
+  # --- NHÓM 3: GIAI ĐOẠN CUỐI CA (LATE PHASE) ---
+  scenario_09:
+    id: "SCEN_09_LATE_PERMANENT"
+    phase: "late"
+    description: "Sự cố chết máy vĩnh viễn robot1 ở cuối ca (t=50s) khi còn ít đơn"
+    faults:
+      - robot: "robot1"
+        time: 50.0
+        type: "motor_failure"
+        duration: -1.0
+
+  scenario_10:
+    id: "SCEN_10_LATE_SILENT_COMM"
+    phase: "late"
+    description: "Mất liên lạc ngầm robot4 ở cuối ca (t=50s)"
+    faults:
+      - robot: "robot4"
+        time: 50.0
+        type: "comm_loss"
+        duration: -1.0
+
+  scenario_11:
+    id: "SCEN_11_LATE_TRANSIENT"
+    phase: "late"
+    description: "Sự cố tạm thời robot2 ở cuối ca (t=50s, phục hồi sau 15s)"
+    faults:
+      - robot: "robot2"
+        time: 50.0
+        type: "motor_failure"
+        duration: 15.0
+
+  scenario_12:
+    id: "SCEN_12_LATE_CASCADING"
+    phase: "late"
+    description: "Sự cố liên hoàn 2 xe ở cuối ca (robot3 tại t=45s, robot2 tại t=52s)"
+    faults:
+      - robot: "robot3"
+        time: 45.0
+        type: "motor_failure"
+        duration: -1.0
+      - robot: "robot2"
+        time: 52.0
+        type: "motor_failure"
+        duration: -1.0

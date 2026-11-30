@@ -1,0 +1,301 @@
+{
+  "SCEN_00_BASELINE": {
+    "description": "Kịch bản cơ sở hoạt động bình thường, không có sự cố",
+    "algorithms": {
+      "greedy": {
+        "makespan_mean": 51.4,
+        "makespan_std": 0.18,
+        "distance_mean": 17.22,
+        "distance_std": 0.0,
+        "workload_std_mean": 0.3,
+        "latency_mean": 0.0,
+        "completion_rate_mean": 100.0
+      },
+      "distance_cost": {
+        "makespan_mean": 51.4,
+        "makespan_std": 0.18,
+        "distance_mean": 17.22,
+        "distance_std": 0.0,
+        "workload_std_mean": 0.3,
+        "latency_mean": 0.0,
+        "completion_rate_mean": 100.0
+      }
+    }
+  },
+  "SCEN_01_EARLY_PERMANENT": {
+    "description": "Sự cố chết máy vĩnh viễn robot2 ở đầu ca (t=12s)",
+    "algorithms": {
+      "greedy": {
+        "makespan_mean": 74.78,
+        "makespan_std": 2.28,
+        "distance_mean": 19.47,
+        "distance_std": 0.0,
+        "workload_std_mean": 2.57,
+        "latency_mean": 50.07,
+        "completion_rate_mean": 100.0
+      },
+      "distance_cost": {
+        "makespan_mean": 83.12,
+        "makespan_std": 4.67,
+        "distance_mean": 25.51,
+        "distance_std": 2.95,
+        "workload_std_mean": 3.78,
+        "latency_mean": 7.57,
+        "completion_rate_mean": 100.0
+      }
+    }
+  },
+  "SCEN_02_EARLY_SILENT_COMM": {
+    "description": "Mất liên lạc ngầm robot3 ở đầu ca (t=12s), kiểm tra Watchdog FDIR",
+    "algorithms": {
+      "greedy": {
+        "makespan_mean": 85.5,
+        "makespan_std": 1.35,
+        "distance_mean": 28.32,
+        "distance_std": 0.0,
+        "workload_std_mean": 4.0,
+        "latency_mean": 55.08,
+        "completion_rate_mean": 100.0
+      },
+      "distance_cost": {
+        "makespan_mean": 87.37,
+        "makespan_std": 1.67,
+        "distance_mean": 30.14,
+        "distance_std": 2.92,
+        "workload_std_mean": 4.14,
+        "latency_mean": 7.57,
+        "completion_rate_mean": 100.0
+      }
+    }
+  },
+  "SCEN_03_EARLY_TRANSIENT": {
+    "description": "Sự cố tạm thời robot1 ở đầu ca (t=12s, phục hồi sau 18s)",
+    "algorithms": {
+      "greedy": {
+        "makespan_mean": 69.22,
+        "makespan_std": 0.99,
+        "distance_mean": 18.29,
+        "distance_std": 0.0,
+        "workload_std_mean": 1.84,
+        "latency_mean": 18.0,
+        "completion_rate_mean": 100.0
+      },
+      "distance_cost": {
+        "makespan_mean": 69.22,
+        "makespan_std": 0.99,
+        "distance_mean": 18.29,
+        "distance_std": 0.0,
+        "workload_std_mean": 1.84,
+        "latency_mean": 18.0,
+        "completion_rate_mean": 100.0
+      }
+    }
+  },
+  "SCEN_04_EARLY_CASCADING": {
+    "description": "Sự cố liên hoàn 2 xe ở đầu ca (robot2 tại t=10s, robot4 tại t=16s)",
+    "algorithms": {
+      "greedy": {
+        "makespan_mean": 117.13,
+        "makespan_std": 1.21,
+        "distance_mean": 20.68,
+        "distance_std": 0.0,
+        "workload_std_mean": 4.65,
+        "latency_mean": 76.76,
+        "completion_rate_mean": 100.0
+      },
+      "distance_cost": {
+        "makespan_mean": 132.42,
+        "makespan_std": 0.84,
+        "distance_mean": 31.56,
+        "distance_std": 0.0,
+        "workload_std_mean": 7.37,
+        "latency_mean": 7.39,
+        "completion_rate_mean": 100.0
+      }
+    }
+  },
+  "SCEN_05_MID_PERMANENT": {
+    "description": "Sự cố chết máy vĩnh viễn robot3 ở giữa ca (t=28s) tại khu vực kho",
+    "algorithms": {
+      "greedy": {
+        "makespan_mean": 81.48,
+        "makespan_std": 0.63,
+        "distance_mean": 23.72,
+        "distance_std": 0.0,
+        "workload_std_mean": 3.55,
+        "latency_mean": 32.57,
+        "completion_rate_mean": 100.0
+      },
+      "distance_cost": {
+        "makespan_mean": 75.7,
+        "makespan_std": 1.03,
+        "distance_mean": 24.25,
+        "distance_std": 0.0,
+        "workload_std_mean": 2.63,
+        "latency_mean": 7.02,
+        "completion_rate_mean": 100.0
+      }
+    }
+  },
+  "SCEN_06_MID_SILENT_COMM": {
+    "description": "Mất liên lạc ngầm robot2 ở giữa ca (t=28s) khi đang tải hàng",
+    "algorithms": {
+      "greedy": {
+        "makespan_mean": 77.57,
+        "makespan_std": 9.2,
+        "distance_mean": 20.7,
+        "distance_std": 2.33,
+        "workload_std_mean": 2.64,
+        "latency_mean": 10.92,
+        "completion_rate_mean": 100.0
+      },
+      "distance_cost": {
+        "makespan_mean": 79.42,
+        "makespan_std": 7.75,
+        "distance_mean": 22.43,
+        "distance_std": 2.39,
+        "workload_std_mean": 2.82,
+        "latency_mean": 10.45,
+        "completion_rate_mean": 100.0
+      }
+    }
+  },
+  "SCEN_07_MID_TRANSIENT": {
+    "description": "Sự cố tạm thời robot4 ở giữa ca (t=28s, phục hồi sau 20s)",
+    "algorithms": {
+      "greedy": {
+        "makespan_mean": 84.02,
+        "makespan_std": 0.57,
+        "distance_mean": 21.04,
+        "distance_std": 0.0,
+        "workload_std_mean": 3.57,
+        "latency_mean": 20.05,
+        "completion_rate_mean": 100.0
+      },
+      "distance_cost": {
+        "makespan_mean": 76.17,
+        "makespan_std": 0.77,
+        "distance_mean": 22.99,
+        "distance_std": 0.0,
+        "workload_std_mean": 2.43,
+        "latency_mean": 7.02,
+        "completion_rate_mean": 100.0
+      }
+    }
+  },
+  "SCEN_08_MID_CASCADING": {
+    "description": "Sự cố liên hoàn 2 xe ở giữa ca (robot1 tại t=25s, robot3 tại t=32s)",
+    "algorithms": {
+      "greedy": {
+        "makespan_mean": 94.35,
+        "makespan_std": 1.29,
+        "distance_mean": 21.14,
+        "distance_std": 0.28,
+        "workload_std_mean": 4.02,
+        "latency_mean": 58.57,
+        "completion_rate_mean": 100.0
+      },
+      "distance_cost": {
+        "makespan_mean": 105.82,
+        "makespan_std": 1.24,
+        "distance_mean": 28.44,
+        "distance_std": 0.28,
+        "workload_std_mean": 5.83,
+        "latency_mean": 8.46,
+        "completion_rate_mean": 100.0
+      }
+    }
+  },
+  "SCEN_09_LATE_PERMANENT": {
+    "description": "Sự cố chết máy vĩnh viễn robot1 ở cuối ca (t=50s) khi còn ít đơn",
+    "algorithms": {
+      "greedy": {
+        "makespan_mean": 69.22,
+        "makespan_std": 0.99,
+        "distance_mean": 19.63,
+        "distance_std": 0.45,
+        "workload_std_mean": 1.42,
+        "latency_mean": 10.52,
+        "completion_rate_mean": 100.0
+      },
+      "distance_cost": {
+        "makespan_mean": 69.22,
+        "makespan_std": 0.99,
+        "distance_mean": 19.63,
+        "distance_std": 0.45,
+        "workload_std_mean": 1.42,
+        "latency_mean": 10.52,
+        "completion_rate_mean": 100.0
+      }
+    }
+  },
+  "SCEN_10_LATE_SILENT_COMM": {
+    "description": "Mất liên lạc ngầm robot4 ở cuối ca (t=50s)",
+    "algorithms": {
+      "greedy": {
+        "makespan_mean": 84.02,
+        "makespan_std": 0.57,
+        "distance_mean": 24.07,
+        "distance_std": 0.24,
+        "workload_std_mean": 2.98,
+        "latency_mean": 10.52,
+        "completion_rate_mean": 100.0
+      },
+      "distance_cost": {
+        "makespan_mean": 84.02,
+        "makespan_std": 0.57,
+        "distance_mean": 24.07,
+        "distance_std": 0.24,
+        "workload_std_mean": 2.98,
+        "latency_mean": 10.52,
+        "completion_rate_mean": 100.0
+      }
+    }
+  },
+  "SCEN_11_LATE_TRANSIENT": {
+    "description": "Sự cố tạm thời robot2 ở cuối ca (t=50s, phục hồi sau 15s)",
+    "algorithms": {
+      "greedy": {
+        "makespan_mean": 73.92,
+        "makespan_std": 8.3,
+        "distance_mean": 19.6,
+        "distance_std": 3.37,
+        "workload_std_mean": 1.24,
+        "latency_mean": 14.38,
+        "completion_rate_mean": 100.0
+      },
+      "distance_cost": {
+        "makespan_mean": 73.92,
+        "makespan_std": 8.3,
+        "distance_mean": 19.6,
+        "distance_std": 3.37,
+        "workload_std_mean": 1.24,
+        "latency_mean": 14.38,
+        "completion_rate_mean": 100.0
+      }
+    }
+  },
+  "SCEN_12_LATE_CASCADING": {
+    "description": "Sự cố liên hoàn 2 xe ở cuối ca (robot3 tại t=45s, robot2 tại t=52s)",
+    "algorithms": {
+      "greedy": {
+        "makespan_mean": 75.12,
+        "makespan_std": 0.7,
+        "distance_mean": 20.2,
+        "distance_std": 0.5,
+        "workload_std_mean": 1.99,
+        "latency_mean": 18.26,
+        "completion_rate_mean": 100.0
+      },
+      "distance_cost": {
+        "makespan_mean": 75.12,
+        "makespan_std": 0.7,
+        "distance_mean": 20.2,
+        "distance_std": 0.5,
+        "workload_std_mean": 1.99,
+        "latency_mean": 18.26,
+        "completion_rate_mean": 100.0
+      }
+    }
+  }
+}
