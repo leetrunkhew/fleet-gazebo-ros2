@@ -1,0 +1,37 @@
+name: Đề xuất tính năng (Feature Request)
+description: Đề xuất tính năng mới, kịch bản sự cố hoặc cải tiến cho dự án
+title: "[Feature]: "
+labels: ["feature"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Vấn đề / Mục tiêu
+      description: Tính năng này giải quyết vấn đề gì hoặc phục vụ mục tiêu nào?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Giải pháp đề xuất
+      description: Mô tả cách triển khai dự kiến
+    validations:
+      required: true
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module liên quan
+      options:
+        - simulation
+        - fault-injection
+        - mrta
+        - benchmark
+        - docs
+        - khác
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Tiêu chí hoàn thành
+      description: Làm sao biết tính năng này đã xong và chạy đúng?
