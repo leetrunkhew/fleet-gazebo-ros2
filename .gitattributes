@@ -1,0 +1,20 @@
+# Chuẩn hoá xuống dòng LF cho dự án ROS 2 trên Ubuntu
+* text=auto eol=lf
+
+# Script riêng của Windows giữ CRLF
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# Đánh dấu các file nhị phân (ảnh, model 3D, rosbag, nén)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pdf binary
+*.stl binary
+*.STL binary
+*.dae binary
+*.db3 binary
+*.mcap binary
+*.bag binary
+*.zip binary

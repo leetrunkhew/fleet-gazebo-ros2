@@ -1,0 +1,56 @@
+name: Báo lỗi (Bug Report)
+description: Báo cáo lỗi gặp phải khi build, chạy mô phỏng Gazebo hoặc thuật toán MRTA
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Mô tả lỗi
+      description: Lỗi xảy ra là gì?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Các bước tái hiện
+      description: Ghi rõ các lệnh hoặc thao tác dẫn đến lỗi
+      placeholder: |
+        1. Chạy `colcon build`
+        2. Chạy `ros2 launch ...`
+        3. Lỗi xuất hiện...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Kết quả mong đợi & thực tế
+      description: Mong đợi chạy thế nào và thực tế bị gì?
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Hệ điều hành
+      options:
+        - Ubuntu 24.04
+        - WSL2 (Ubuntu 24.04)
+        - Windows 11
+        - Khác
+    validations:
+      required: true
+  - type: dropdown
+    id: ros_distro
+    attributes:
+      label: Phiên bản ROS 2
+      options:
+        - ROS 2 Jazzy
+        - Khác
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log / Terminal output
+      description: Dán log lỗi hoặc ảnh chụp màn hình (nếu có)
+      render: shell

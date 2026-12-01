@@ -1,0 +1,6 @@
+# Tự động gán người review cho từng khu vực code.
+# Sau khi mời thêm 2 thành viên vào repo, hãy cập nhật lại theo module phụ trách, ví dụ:
+# /src/fleet_gazebo/  @username1
+# /reports/           @username2
+
+* @leetrunkhew
